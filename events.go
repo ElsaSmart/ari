@@ -83,6 +83,11 @@ func (e *EventData) SetDialog(id string) {
 // implementations of events
 
 // Keys returns the list of keys associated with this event
+func (evt *AdditionalParam) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
 func (evt *ApplicationMoveFailed) Keys() (sx Keys) {
 	if id := evt.Channel.ID; id != "" {
 		sx = append(sx, evt.Key(ChannelKey, id))
@@ -92,7 +97,17 @@ func (evt *ApplicationMoveFailed) Keys() (sx Keys) {
 }
 
 // Keys returns the list of keys associated with this event
+func (evt *ApplicationRegistered) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
 func (evt *ApplicationReplaced) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *ApplicationUnregistered) Keys() (sx Keys) {
 	return
 }
 
@@ -215,6 +230,18 @@ func (evt *BridgeVideoSourceChanged) Keys() (sx Keys) {
 }
 
 // Keys returns the list of keys associated with this event
+func (evt *CallBroadcast) Keys() (sx Keys) {
+	sx = append(sx, evt.Key(ChannelKey, evt.Channel.ID))
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *CallClaimed) Keys() (sx Keys) {
+	sx = append(sx, evt.Key(ChannelKey, evt.Channel.ID))
+	return
+}
+
+// Keys returns the list of keys associated with this event
 func (evt *ChannelCallerID) Keys() (sx Keys) {
 	sx = append(sx, evt.Key(ChannelKey, evt.Channel.ID))
 	return
@@ -301,6 +328,47 @@ func (evt *ChannelTalkingFinished) Keys() (sx Keys) {
 // Keys returns the list of keys associated with this event
 func (evt *ChannelTalkingStarted) Keys() (sx Keys) {
 	sx = append(sx, evt.Key(ChannelKey, evt.Channel.ID))
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *ChannelToneDetected) Keys() (sx Keys) {
+	sx = append(sx, evt.Key(ChannelKey, evt.Channel.ID))
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *ChannelTransfer) Keys() (sx Keys) {
+	sx = append(sx, evt.Key(ChannelKey, evt.ReferredBy.SourceChannel.ID))
+
+	if id := evt.ReferredBy.ConnectedChannel.ID; id != "" {
+		sx = append(sx, evt.Key(ChannelKey, id))
+	}
+
+	if id := evt.ReferredBy.Bridge.ID; id != "" {
+		sx = append(sx, evt.Key(BridgeKey, id))
+	}
+
+	for _, i := range evt.ReferredBy.Bridge.ChannelIDs {
+		sx = append(sx, evt.Key(ChannelKey, i))
+	}
+
+	if id := evt.ReferTo.ConnectedChannel.ID; id != "" {
+		sx = append(sx, evt.Key(ChannelKey, id))
+	}
+
+	if id := evt.ReferTo.DestinationChannel.ID; id != "" {
+		sx = append(sx, evt.Key(ChannelKey, id))
+	}
+
+	if id := evt.ReferTo.Bridge.ID; id != "" {
+		sx = append(sx, evt.Key(BridgeKey, id))
+	}
+
+	for _, i := range evt.ReferTo.Bridge.ChannelIDs {
+		sx = append(sx, evt.Key(ChannelKey, i))
+	}
+
 	return
 }
 
@@ -406,6 +474,26 @@ func (evt *PlaybackStarted) Keys() (sx Keys) {
 }
 
 // Keys returns the list of keys associated with this event
+func (evt *RESTHeader) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *RESTQueryStringParameter) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *RESTRequest) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *RESTResponse) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
 func (evt *RecordingFailed) Keys() (sx Keys) {
 	sx = append(sx, evt.Key(LiveRecordingKey, evt.Recording.Name))
 	return
@@ -420,6 +508,21 @@ func (evt *RecordingFinished) Keys() (sx Keys) {
 // Keys returns the list of keys associated with this event
 func (evt *RecordingStarted) Keys() (sx Keys) {
 	sx = append(sx, evt.Key(LiveRecordingKey, evt.Recording.Name))
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *ReferTo) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *ReferredBy) Keys() (sx Keys) {
+	return
+}
+
+// Keys returns the list of keys associated with this event
+func (evt *RequiredDestination) Keys() (sx Keys) {
 	return
 }
 
@@ -852,6 +955,56 @@ func (evt *RecordingFinished) Destroyed() string {
 // GetRecordingIDs gets the recording IDs for the event
 func (evt *RecordingStarted) GetRecordingIDs() (sx []string) {
 	sx = append(sx, evt.Recording.ID())
+
+	return
+}
+
+// GetChannelIDs gets the channel IDs for the event
+func (evt *ReferTo) GetChannelIDs() (sx []string) {
+	if id := evt.DestinationChannel.ID; id != "" {
+		sx = append(sx, id)
+	}
+
+	if id := evt.ConnectedChannel.ID; id != "" {
+		sx = append(sx, id)
+	}
+
+	if len(evt.Bridge.ChannelIDs) > 0 {
+		sx = append(sx, evt.Bridge.ChannelIDs...)
+	}
+
+	return
+}
+
+// GetBridgeIDs gets the bridge IDs for the event
+func (evt *ReferTo) GetBridgeIDs() (sx []string) {
+	if id := evt.Bridge.ID; id != "" {
+		sx = append(sx, id)
+	}
+
+	return
+}
+
+// GetChannelIDs gets the channel IDs for the event
+func (evt *ReferredBy) GetChannelIDs() (sx []string) {
+	sx = append(sx, evt.SourceChannel.ID)
+
+	if id := evt.ConnectedChannel.ID; id != "" {
+		sx = append(sx, id)
+	}
+
+	if len(evt.Bridge.ChannelIDs) > 0 {
+		sx = append(sx, evt.Bridge.ChannelIDs...)
+	}
+
+	return
+}
+
+// GetBridgeIDs gets the bridge IDs for the event
+func (evt *ReferredBy) GetBridgeIDs() (sx []string) {
+	if id := evt.Bridge.ID; id != "" {
+		sx = append(sx, id)
+	}
 
 	return
 }

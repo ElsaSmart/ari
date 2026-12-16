@@ -2,7 +2,7 @@ GO111MODULE = on
 
 SHELL = /usr/bin/env bash
 
-EVENT_SPEC_FILE = internal/eventgen/json/events-2.0.0.json
+EVENT_SPEC_FILE = internal/eventgen/json/events-22.10.0.json
 
 all: dep check api clients contributors extensions test
 
@@ -44,9 +44,8 @@ extensions:
 events:
 	go build -o bin/eventgen ./internal/eventgen/...
 	@./bin/eventgen internal/eventgen/template.tmpl ${EVENT_SPEC_FILE} |goimports > events_gen.go
-	
+
 mock:
 	go install github.com/vektra/mockery/v3@latest
 	rm -Rf client/arimocks
 	mockery
-

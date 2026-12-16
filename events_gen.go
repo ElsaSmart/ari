@@ -11,14 +11,19 @@ import (
 // EventTypes enumerates the list of event types
 type EventTypes struct {
 	All                      string
+	AdditionalParam          string
 	ApplicationMoveFailed    string
+	ApplicationRegistered    string
 	ApplicationReplaced      string
+	ApplicationUnregistered  string
 	BridgeAttendedTransfer   string
 	BridgeBlindTransfer      string
 	BridgeCreated            string
 	BridgeDestroyed          string
 	BridgeMerged             string
 	BridgeVideoSourceChanged string
+	CallBroadcast            string
+	CallClaimed              string
 	ChannelCallerID          string
 	ChannelConnectedLine     string
 	ChannelCreated           string
@@ -32,6 +37,8 @@ type EventTypes struct {
 	ChannelStateChange       string
 	ChannelTalkingFinished   string
 	ChannelTalkingStarted    string
+	ChannelToneDetected      string
+	ChannelTransfer          string
 	ChannelUnhold            string
 	ChannelUserevent         string
 	ChannelVarset            string
@@ -46,9 +53,16 @@ type EventTypes struct {
 	PlaybackContinuing       string
 	PlaybackFinished         string
 	PlaybackStarted          string
+	RESTHeader               string
+	RESTQueryStringParameter string
+	RESTRequest              string
+	RESTResponse             string
 	RecordingFailed          string
 	RecordingFinished        string
 	RecordingStarted         string
+	ReferTo                  string
+	ReferredBy               string
+	RequiredDestination      string
 	StasisEnd                string
 	StasisStart              string
 	TextMessageReceived      string
@@ -59,14 +73,19 @@ var Events EventTypes
 
 func init() {
 	Events.All = "all"
+	Events.AdditionalParam = "AdditionalParam"
 	Events.ApplicationMoveFailed = "ApplicationMoveFailed"
+	Events.ApplicationRegistered = "ApplicationRegistered"
 	Events.ApplicationReplaced = "ApplicationReplaced"
+	Events.ApplicationUnregistered = "ApplicationUnregistered"
 	Events.BridgeAttendedTransfer = "BridgeAttendedTransfer"
 	Events.BridgeBlindTransfer = "BridgeBlindTransfer"
 	Events.BridgeCreated = "BridgeCreated"
 	Events.BridgeDestroyed = "BridgeDestroyed"
 	Events.BridgeMerged = "BridgeMerged"
 	Events.BridgeVideoSourceChanged = "BridgeVideoSourceChanged"
+	Events.CallBroadcast = "CallBroadcast"
+	Events.CallClaimed = "CallClaimed"
 	Events.ChannelCallerID = "ChannelCallerId"
 	Events.ChannelConnectedLine = "ChannelConnectedLine"
 	Events.ChannelCreated = "ChannelCreated"
@@ -80,6 +99,8 @@ func init() {
 	Events.ChannelStateChange = "ChannelStateChange"
 	Events.ChannelTalkingFinished = "ChannelTalkingFinished"
 	Events.ChannelTalkingStarted = "ChannelTalkingStarted"
+	Events.ChannelToneDetected = "ChannelToneDetected"
+	Events.ChannelTransfer = "ChannelTransfer"
 	Events.ChannelUnhold = "ChannelUnhold"
 	Events.ChannelUserevent = "ChannelUserevent"
 	Events.ChannelVarset = "ChannelVarset"
@@ -94,12 +115,20 @@ func init() {
 	Events.PlaybackContinuing = "PlaybackContinuing"
 	Events.PlaybackFinished = "PlaybackFinished"
 	Events.PlaybackStarted = "PlaybackStarted"
+	Events.RESTHeader = "RESTHeader"
+	Events.RESTQueryStringParameter = "RESTQueryStringParameter"
+	Events.RESTRequest = "RESTRequest"
+	Events.RESTResponse = "RESTResponse"
 	Events.RecordingFailed = "RecordingFailed"
 	Events.RecordingFinished = "RecordingFinished"
 	Events.RecordingStarted = "RecordingStarted"
+	Events.ReferTo = "ReferTo"
+	Events.ReferredBy = "ReferredBy"
+	Events.RequiredDestination = "RequiredDestination"
 	Events.StasisEnd = "StasisEnd"
 	Events.StasisStart = "StasisStart"
 	Events.TextMessageReceived = "TextMessageReceived"
+
 }
 
 // DecodeEvent converts a JSON-encoded event to an ARI event.
@@ -115,12 +144,24 @@ func DecodeEvent(data []byte) (Event, error) {
 	}
 
 	switch typer.Type {
+	case Events.AdditionalParam:
+		var e AdditionalParam
+		err = json.Unmarshal(data, &e)
+		return &e, err
 	case Events.ApplicationMoveFailed:
 		var e ApplicationMoveFailed
 		err = json.Unmarshal(data, &e)
 		return &e, err
+	case Events.ApplicationRegistered:
+		var e ApplicationRegistered
+		err = json.Unmarshal(data, &e)
+		return &e, err
 	case Events.ApplicationReplaced:
 		var e ApplicationReplaced
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.ApplicationUnregistered:
+		var e ApplicationUnregistered
 		err = json.Unmarshal(data, &e)
 		return &e, err
 	case Events.BridgeAttendedTransfer:
@@ -145,6 +186,14 @@ func DecodeEvent(data []byte) (Event, error) {
 		return &e, err
 	case Events.BridgeVideoSourceChanged:
 		var e BridgeVideoSourceChanged
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.CallBroadcast:
+		var e CallBroadcast
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.CallClaimed:
+		var e CallClaimed
 		err = json.Unmarshal(data, &e)
 		return &e, err
 	case Events.ChannelCallerID:
@@ -197,6 +246,14 @@ func DecodeEvent(data []byte) (Event, error) {
 		return &e, err
 	case Events.ChannelTalkingStarted:
 		var e ChannelTalkingStarted
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.ChannelToneDetected:
+		var e ChannelToneDetected
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.ChannelTransfer:
+		var e ChannelTransfer
 		err = json.Unmarshal(data, &e)
 		return &e, err
 	case Events.ChannelUnhold:
@@ -255,6 +312,22 @@ func DecodeEvent(data []byte) (Event, error) {
 		var e PlaybackStarted
 		err = json.Unmarshal(data, &e)
 		return &e, err
+	case Events.RESTHeader:
+		var e RESTHeader
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.RESTQueryStringParameter:
+		var e RESTQueryStringParameter
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.RESTRequest:
+		var e RESTRequest
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.RESTResponse:
+		var e RESTResponse
+		err = json.Unmarshal(data, &e)
+		return &e, err
 	case Events.RecordingFailed:
 		var e RecordingFailed
 		err = json.Unmarshal(data, &e)
@@ -265,6 +338,18 @@ func DecodeEvent(data []byte) (Event, error) {
 		return &e, err
 	case Events.RecordingStarted:
 		var e RecordingStarted
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.ReferTo:
+		var e ReferTo
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.ReferredBy:
+		var e ReferredBy
+		err = json.Unmarshal(data, &e)
+		return &e, err
+	case Events.RequiredDestination:
+		var e RequiredDestination
 		err = json.Unmarshal(data, &e)
 		return &e, err
 	case Events.StasisEnd:
@@ -284,6 +369,17 @@ func DecodeEvent(data []byte) (Event, error) {
 	return nil, eris.New("unhandled type: " + typer.Type)
 }
 
+// AdditionalParam - "Protocol specific additional parameter"
+type AdditionalParam struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	ParameterName  string `json:"parameter_name"`  // Name of the parameter
+	ParameterValue string `json:"parameter_value"` // Value of the parameter
+}
+
 // ApplicationMoveFailed - "Notification that trying to move a channel to another Stasis application failed."
 type ApplicationMoveFailed struct {
 	EventData `json:",inline"`
@@ -296,8 +392,24 @@ type ApplicationMoveFailed struct {
 	Destination string      `json:"destination"`
 }
 
+// ApplicationRegistered - "Notification that a Stasis app has been registered."
+type ApplicationRegistered struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+}
+
 // ApplicationReplaced - "Notification that another WebSocket has taken over for an application.An application may only be subscribed to by a single WebSocket at a time. If multiple WebSockets attempt to subscribe to the same application, the newer WebSocket wins, and the older one receives this event."
 type ApplicationReplaced struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+}
+
+// ApplicationUnregistered - "Notification that a Stasis app has been unregistered."
+type ApplicationUnregistered struct {
 	EventData `json:",inline"`
 
 	// Header describes any transport-related metadata
@@ -388,6 +500,29 @@ type BridgeVideoSourceChanged struct {
 	OldVideoSourceId string     `json:"old_video_source_id,omitempty"`
 }
 
+// CallBroadcast - "Notification that a channel is being broadcast to ARI applications for claiming."
+type CallBroadcast struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Called  string      `json:"called,omitempty"` // The called number.
+	Caller  string      `json:"caller,omitempty"` // The caller ID number.
+	Channel ChannelData `json:"channel"`          // The channel being broadcast.
+}
+
+// CallClaimed - "Notification that a broadcast channel has been successfully claimed by an ARI application."
+type CallClaimed struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Channel   ChannelData `json:"channel"`    // The channel that was claimed.
+	WinnerApp string      `json:"winner_app"` // The name of the ARI application that claimed the channel.
+}
+
 // ChannelCallerID - "Channel changed Caller ID."
 type ChannelCallerID struct {
 	EventData `json:",inline"`
@@ -427,9 +562,10 @@ type ChannelDestroyed struct {
 	// Header describes any transport-related metadata
 	Header Header `json:"-"`
 
-	Cause    int         `json:"cause"`     // Integer representation of the cause of the hangup
-	CauseTxt string      `json:"cause_txt"` // Text representation of the cause of the hangup
-	Channel  ChannelData `json:"channel"`
+	Cause     int         `json:"cause"`     // Integer representation of the cause of the hangup
+	CauseTxt  string      `json:"cause_txt"` // Text representation of the cause of the hangup
+	Channel   ChannelData `json:"channel"`
+	TechCause int         `json:"tech_cause"` // Integer representation of the technology-specific off-nominal cause of the hangup.
 }
 
 // ChannelDialplan - "Channel changed location in the dialplan."
@@ -474,9 +610,10 @@ type ChannelHangupRequest struct {
 	// Header describes any transport-related metadata
 	Header Header `json:"-"`
 
-	Cause   int         `json:"cause"`   // Integer representation of the cause of the hangup.
-	Channel ChannelData `json:"channel"` // The channel on which the hangup was requested.
-	Soft    bool        `json:"soft"`    // Whether the hangup request was a soft hangup request.
+	Cause     int         `json:"cause"`      // Integer representation of the cause of the hangup.
+	Channel   ChannelData `json:"channel"`    // The channel on which the hangup was requested.
+	Soft      bool        `json:"soft"`       // Whether the hangup request was a soft hangup request.
+	TechCause int         `json:"tech_cause"` // Integer representation of the technology-specific off-nominal cause of the hangup.
 }
 
 // ChannelHold - "A channel initiated a media hold."
@@ -530,6 +667,28 @@ type ChannelTalkingStarted struct {
 	Header Header `json:"-"`
 
 	Channel ChannelData `json:"channel"` // The channel on which talking started.
+}
+
+// ChannelToneDetected - "Tone was detected on the channel."
+type ChannelToneDetected struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Channel ChannelData `json:"channel"` // The channel the tone was detected on.
+}
+
+// ChannelTransfer - "transfer on a channel."
+type ChannelTransfer struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	ReferTo    ReferTo    `json:"refer_to"`        // Refer-To information with optionally both affected channels
+	ReferredBy ReferredBy `json:"referred_by"`     // Referred-By SIP Header according rfc3892
+	State      string     `json:"state,omitempty"` // Transfer State
 }
 
 // ChannelUnhold - "A channel initiated a media unhold."
@@ -692,6 +851,61 @@ type PlaybackStarted struct {
 	Playback PlaybackData `json:"playback"` // Playback control object
 }
 
+// RESTHeader - "REST over Websocket header"
+type RESTHeader struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Name  string `json:"name"`  // Header name
+	Value string `json:"value"` // Header value
+}
+
+// RESTQueryStringParameter - "REST over Websocket Query String Parameter"
+type RESTQueryStringParameter struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Name  string `json:"name"`  // Parameter name
+	Value string `json:"value"` // Parameter value
+}
+
+// RESTRequest - "REST over Websocket Request."
+type RESTRequest struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	ContentType   string                     `json:"content_type,omitempty"`  // The Content-Type of the message body.
+	MessageBody   string                     `json:"message_body,omitempty"`  // Request message body. Only content types application/json and application/x-www-form-urlencoded are supported.
+	Method        string                     `json:"method"`                  // HTTP method (GET, PUT, POST, DELETE, etc.)
+	QueryStrings  []RESTQueryStringParameter `json:"query_strings,omitempty"` // Request query string parameters.
+	RequestId     string                     `json:"request_id"`              // Opaque request id.  Can be any valid string.  Will be returned in any response to this request.
+	TransactionId string                     `json:"transaction_id"`          // Opaque transaction id.  Can be any valid string.  Will be returned in any response to this request.
+	Type          string                     `json:"type"`                    // Message type.  Must be 'RESTRequest'
+	Uri           string                     `json:"uri"`                     // Resource URI with optional query string parameters.
+}
+
+// RESTResponse - "REST over Websocket Response."
+type RESTResponse struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	ContentType   string `json:"content_type,omitempty"` // The Content-Type of the message body.
+	MessageBody   string `json:"message_body,omitempty"` // Response message body
+	ReasonPhrase  string `json:"reason_phrase"`          // HTTP reason phrase
+	RequestId     string `json:"request_id"`             // Opaque request id.  Will be whatever was specified on the original request.
+	StatusCode    int    `json:"status_code"`            // HTTP status code
+	TransactionId string `json:"transaction_id"`         // Opaque transaction id.  Will be whatever was specified on the original request.
+	Uri           string `json:"uri"`                    // Original request resource URI
+}
+
 // RecordingFailed - "Event showing failure of a recording operation."
 type RecordingFailed struct {
 	EventData `json:",inline"`
@@ -720,6 +934,43 @@ type RecordingStarted struct {
 	Header Header `json:"-"`
 
 	Recording LiveRecordingData `json:"recording"` // Recording control object
+}
+
+// ReferTo - "transfer destination requested by transferee"
+type ReferTo struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Bridge               BridgeData          `json:"bridge,omitempty"`              // Bridge connecting both destination channels
+	ConnectedChannel     ChannelData         `json:"connected_channel,omitempty"`   // Channel, connected to the to be replaced channel
+	DestinationChannel   ChannelData         `json:"destination_channel,omitempty"` // The Channel Object, that is to be replaced
+	RequestedDestination RequiredDestination `json:"requested_destination"`
+}
+
+// ReferredBy - "transfer destination requested by transferee"
+type ReferredBy struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	Bridge           BridgeData  `json:"bridge,omitempty"`            // Bridge connecting both Channels
+	ConnectedChannel ChannelData `json:"connected_channel,omitempty"` // Channel, Connected to the channel, receiving the transfer request on.
+	SourceChannel    ChannelData `json:"source_channel"`              // The channel on which the refer was received
+}
+
+// RequiredDestination - "Information about the requested destination"
+type RequiredDestination struct {
+	EventData `json:",inline"`
+
+	// Header describes any transport-related metadata
+	Header Header `json:"-"`
+
+	AdditionalProtocolParams []AdditionalParam `json:"additional_protocol_params,omitempty"` // List of additional protocol specific information
+	Destination              string            `json:"destination,omitempty"`                // Destination User Part. Only for Blind transfer. Mutually exclusive to protocol_id
+	ProtocolId               string            `json:"protocol_id,omitempty"`                // the requested protocol-id by the referee in case of SIP channel, this is a SIP Call ID, Mutually exclusive to destination
 }
 
 // StasisEnd - "Notification that a channel has left a Stasis application."

@@ -29,6 +29,9 @@ func init() {
 	typeMappings["DeviceState"] = "DeviceStateData"
 	typeMappings["TextMessage"] = "TextMessageData"
 	typeMappings["object"] = "interface{}"
+	typeMappings["List[AdditionalParam]"] = "[]AdditionalParam"
+	typeMappings["List[RESTQueryStringParameter]"] =
+		"[]RESTQueryStringParameter"
 }
 
 type event struct {
