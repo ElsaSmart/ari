@@ -199,6 +199,15 @@ func (c *Channel) StopHold(key *ari.Key) (err error) {
 	return c.client.del("/channels/"+key.ID+"/hold", nil, "")
 }
 
+// TransferProgress informs the channel about the progress of a transfer the application is handling
+func (c *Channel) TransferProgress(key *ari.Key, state ari.TransferState) error {
+	req := struct {
+		States ari.TransferState `json:"states"`
+	}{States: state}
+
+	return c.client.post("/channels/"+key.ID+"/transfer_progress", nil, &req)
+}
+
 // Mute mutes a channel in the given direction (TODO: does this return an error if already muted)
 func (c *Channel) Mute(key *ari.Key, dir ari.Direction) error {
 	if dir == "" {

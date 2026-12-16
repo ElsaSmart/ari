@@ -2165,6 +2165,63 @@ func (_c *Channel_Subscribe_Call) RunAndReturn(run func(key *ari.Key, n ...strin
 	return _c
 }
 
+// TransferProgress provides a mock function for the type Channel
+func (_mock *Channel) TransferProgress(key *ari.Key, state ari.TransferState) error {
+	ret := _mock.Called(key, state)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TransferProgress")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(*ari.Key, ari.TransferState) error); ok {
+		r0 = returnFunc(key, state)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// Channel_TransferProgress_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TransferProgress'
+type Channel_TransferProgress_Call struct {
+	*mock.Call
+}
+
+// TransferProgress is a helper method to define mock.On call
+//   - key *ari.Key
+//   - state ari.TransferState
+func (_e *Channel_Expecter) TransferProgress(key interface{}, state interface{}) *Channel_TransferProgress_Call {
+	return &Channel_TransferProgress_Call{Call: _e.mock.On("TransferProgress", key, state)}
+}
+
+func (_c *Channel_TransferProgress_Call) Run(run func(key *ari.Key, state ari.TransferState)) *Channel_TransferProgress_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 *ari.Key
+		if args[0] != nil {
+			arg0 = args[0].(*ari.Key)
+		}
+		var arg1 ari.TransferState
+		if args[1] != nil {
+			arg1 = args[1].(ari.TransferState)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *Channel_TransferProgress_Call) Return(err error) *Channel_TransferProgress_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *Channel_TransferProgress_Call) RunAndReturn(run func(key *ari.Key, state ari.TransferState) error) *Channel_TransferProgress_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // Unmute provides a mock function for the type Channel
 func (_mock *Channel) Unmute(key *ari.Key, dir ari.Direction) error {
 	ret := _mock.Called(key, dir)

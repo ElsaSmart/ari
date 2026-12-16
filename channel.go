@@ -74,6 +74,9 @@ type Channel interface {
 	// StopHold retrieves the channel from hold
 	StopHold(key *Key) error
 
+	// TransferProgress updates the state of a transfer request
+	TransferProgress(key *Key, state TransferState) error
+
 	// Mute mutes a channel in the given direction (in,out,both)
 	Mute(key *Key, dir Direction) error
 
@@ -461,6 +464,17 @@ func (ch *ChannelHandle) Hold() error {
 // StopHold retrieves the channel from hold
 func (ch *ChannelHandle) StopHold() error {
 	return ch.c.StopHold(ch.key)
+}
+
+// ----
+
+// --
+// Transfer operations
+// --
+
+// TransferProgress informs the channel about the progress of a transfer the application is handling
+func (ch *ChannelHandle) TransferProgress(state TransferState) error {
+	return ch.c.TransferProgress(ch.key, state)
 }
 
 // ----
